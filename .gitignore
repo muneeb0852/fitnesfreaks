@@ -1,0 +1,10 @@
+# Original downloads, not used by the site
+raw-media/
+
+# Local editor and tool settings
+.claude/
+
+# System files
+Thumbs.db
+desktop.ini
+.DS_Store
