@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/hero-floor.jpg">
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body class="is-loading">
 
@@ -153,17 +153,17 @@
   </div>
 </section>
 
-<!-- ============ Expanding image ============ -->
-<section class="expand">
-  <div class="expand-sticky">
-    <h2 class="expand-title">A gym that<br><em>never sleeps.</em></h2>
-    <div class="expand-media">
-      <img src="assets/neon-rack.jpg" alt="Neon-lit dumbbell rack under No Pain No Gain posters">
-      <div class="expand-over">
-        <p class="eyebrow">The Freak code</p>
-        <p class="expand-quote">No pain.<br>No gain.</p>
-      </div>
+<!-- ============ The Freak code: giant letters that open onto the gym ============ -->
+<section class="code" aria-label="The Freak code">
+  <div class="code-stage">
+    <img class="code-img" src="assets/neon-rack.jpg" alt="" decoding="async">
+    <div class="code-tint"></div>
+    <div class="code-mask">
+      <h2 class="code-word"><span>No</span> <span>pa<b class="code-hole">i</b>n.</span><br><span>No</span> <span>gain.</span></h2>
     </div>
+    <p class="eyebrow code-top">The Freak code</p>
+    <p class="code-sub">The rule on our wall. Keep scrolling and step inside.</p>
+    <div class="code-end"><span class="code-chip"><i></i>Every rep. Every hour. 24/7.</span></div>
   </div>
 </section>
 
@@ -491,7 +491,7 @@
 </a>
 
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="script.js?v=4"></script>
+<script src="script.js?v=6"></script>
 <script>
   // Safety net: never leave visitors stuck on the loading screen.
   setTimeout(function () {

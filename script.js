@@ -237,7 +237,20 @@
 
   /* ---------- Pinned and scroll-linked sections ---------- */
   const hero = $('.hero');
-  const expand = $('.expand');
+  const code = $('.code');
+  const codeMask = $('.code-mask');
+  const codeHole = $('.code-hole');
+  // Zoom into the middle of the "i" in PAIN, so the photo fills the screen
+  // through the letter instead of through the dark gaps.
+  const aimCode = () => {
+    if (!codeMask || !codeHole) return;
+    const x = codeHole.offsetLeft + codeHole.offsetWidth / 2;
+    const y = codeHole.offsetTop + codeHole.offsetHeight * 0.55;
+    codeMask.style.transformOrigin = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
+  };
+  aimCode();
+  addEventListener('resize', aimCode);
+  if (document.fonts) document.fonts.ready.then(aimCode);
   const reel = $('.reel');
   const tapes = $('.tapes');
   const tapeMoves = $$('.tape-move');
@@ -300,7 +313,12 @@
           tapeMoves[1].style.setProperty('--tx', `${(-off).toFixed(1)}px`);
         }
 
-        expand.style.setProperty('--e', ease(pinProgress(expand)).toFixed(4));
+        // Freak code: hold the letters briefly, then zoom into them.
+        const cp = pinProgress(code);
+        const ct = clamp((cp - 0.12) / 0.72);
+        code.style.setProperty('--p', cp.toFixed(4));
+        code.style.setProperty('--t', ct.toFixed(4));
+        code.style.setProperty('--zs', (1 + Math.pow(ct, 3) * 38).toFixed(3));
         reel.style.setProperty('--r', pinProgress(reel).toFixed(4));
 
         // Stacking cards: each card shrinks and darkens as later ones slide over it.
